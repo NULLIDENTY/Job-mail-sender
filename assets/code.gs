@@ -4,7 +4,7 @@ const MY_NAME = "subhayan";
 
 // Shows the page
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile("Index")
+  return HtmlService.createHtmlOutputFromFile("index")
     .setTitle("Job Mail Drafter")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
