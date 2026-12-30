@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Mail Drafter</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 16px; }
+    input, textarea, button { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; margin: 6px 0 14px; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Job Mail Drafter</h1>
+
+  <label for="email">HR or company email</label>
+  <input type="email" id="email" placeholder="hr@company.com">
+  <button id="draftBtn">Create draft</button>
+
+  <label for="subject">Subject</label>
+  <input type="text" id="subject">
+
+  <label for="message">Message</label>
+  <textarea id="message" rows="14"></textarea>
+
+  <button id="sendBtn">Open in mail app</button>
+  <p>Remember to attach your resume before sending.</p>
+
+  <script>
+    // Change these to your own details
+    const myName = "Your Name";
+    const myRole = "Web Developer Intern";
+    const mySkills = "HTML, CSS and basic JavaScript";
+    const myPhone = "Your phone number";
+
+    const email = document.getElementById("email");
+    const subject = document.getElementById("subject");
+    const message = document.getElementById("message");
+
+    // Runs when you tap "Create draft"
+    document.getElementById("draftBtn").onclick = function () {
+      if (!email.value || !email.checkValidity()) {
+        alert("Please enter a valid email address");
+        return;
+      }
+
+      subject.value = "Application for " + myRole + " - " + myName;
+      message.value =
+`Dear Hiring Team,
+
+I am writing to apply for a ${myRole} position at your company. My skills include ${mySkills}.
+
+I have attached my resume. I would be glad to talk about how I can help your team.
+
+Thank you for your time.
+
+Regards,
+${myName}
+${myPhone}`;
+    };
+
+    // Runs when you tap "Open in mail app"
+    document.getElementById("sendBtn").onclick = function () {
+      if (!email.value || !email.checkValidity() || !message.value) {
+        alert("Enter a valid email and create a draft first");
+        return;
+      }
+
+      window.location.href =
+        "mailto:" + encodeURIComponent(email.value).replace("%40", "@") +
+        "?subject=" + encodeURIComponent(subject.value) +
+        "&body=" + encodeURIComponent(message.value);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* The whole page */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+  max-width: 600px;      /* not too wide on a laptop */
+  margin: 0 auto;        /* centre it */
+  padding: 16px;
+}
+
+h1 {
+  text-align: center;
+}
+
+label {
+  font-weight: bold;
+}
+
+/* Text boxes */
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box; /* padding stays inside the width */
+  font: inherit;
+  padding: 10px;
+  margin: 6px 0 14px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  margin-bottom: 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
