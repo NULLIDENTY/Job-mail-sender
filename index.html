@@ -109,18 +109,30 @@ document.getElementById("draftBtn").onclick = function () {
       sendBtn.disabled = true;   // stops double sending
       statusText.textContent = "Sending...";
 
-      // Calls sendMail() in Code.gs
-      google.script.run
-        .withSuccessHandler(function (result) {
-          statusText.textContent = result;
-          email.value = subject.value = message.value = "";
+      //call the code.gs web app url and secret key
+      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxLFFo_wYREVK4YUVguuKijnfMvuWJNbj3Ym3MRFOqs8DBHIlxMnU24-TkDF29TE3cNHg/exec";
+      const SECRET_KEY = "subhayan2004"; // must match Code.gs
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          secret: SECRET_KEY,
+          to: email.value,
+          subject: subject.value,
+          message: message.value
+        })
+      })
+        .then(res => res.json())
+        .then(data => {
+          statusText.textContent = data.message;
+          if (data.ok) email.value = subject.value = message.value = "";
           sendBtn.disabled = false;
         })
-        .withFailureHandler(function (error) {
-          statusText.textContent = error.message;
+        .catch(err => {
+          statusText.textContent = "Error: " + err.message;
           sendBtn.disabled = false;
-        })
-        .sendMail(email.value, subject.value, message.value);
+        });
     };
   </script>
 </body>
