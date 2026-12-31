@@ -1,5 +1,6 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html>
+  <!-- Start of the HTML header-->
 <head>
   <style>
     body { font-family: Arial, sans-serif; background: #f4f6f8; color: #222; max-width: 600px; margin: 0 auto; padding: 16px; }
@@ -10,11 +11,21 @@
     button:disabled { background: #999; }
   </style>
 </head>
+<!-- end of html header -->
+<!-- start of html body-->
 <body>
   <h1>Job Mail Drafter</h1>
 
   <label for="email">HR or company email</label>
   <input type="email" id="email" placeholder="hr@company.com">
+  <label for="template">Draft template</label>
+  
+  <!-- add the mail draft selection button-->
+<select id="template">
+  <option value="network">Network Engineer</option>
+  <option value="it_support">IT Support</option>
+  <option value="followup">Follow-up Mail</option>
+</select>
   <button id="draftBtn">Create draft</button>
 
   <label for="subject">Subject</label>
@@ -28,37 +39,65 @@
 
   <script>
     // Change these to your own details
-    const myName = "Your Name";
-    const myRole = "Web Developer Intern";
-    const mySkills = "HTML, CSS and basic JavaScript";
-    const myPhone = "Your phone number";
+    const myName = "Subhayan Manna";
+    const myRole = "Network Engineer";
+    const mySkills = "Networking, Cisco Routing & Switching, VLAN, TCP/IP, Network Troubleshooting, Firewall Basics, Fortinet, Linux, Hardware & Software Support";
+    const myPhone = "+91 7047217199";
 
     const email = document.getElementById("email");
     const subject = document.getElementById("subject");
     const message = document.getElementById("message");
     const sendBtn = document.getElementById("sendBtn");
     const statusText = document.getElementById("status");
+    //add templete option in script 
+    const templates = {
+  network: {
+    subject: `Application for Network Engineer - ${myName}`,
+    body: `Dear Hiring Team,\n
+I am writing to apply for the Network Engineer position at your company. I have hands-on experience in network infrastructure support, Cisco routers and switches, Fortinet firewalls, LAN/WAN troubleshooting and network monitoring.\n
+My technical skills include ${mySkills}. I am also CCNA-trained and have experience supporting enterprise IT infrastructure and resolving network-related issues.\n
+Please find my attached CV for your consideration. I would appreciate the opportunity to discuss my experience and suitability for this role.\n\nRegards,
+${myName}
+${myPhone}`
+  },
 
-    document.getElementById("draftBtn").onclick = function () {
-      if (!email.value || !email.checkValidity()) {
-        alert("Please enter a valid email address");
-        return;
-      }
+  it_support: {
+    subject: `Application for IT Support Executive - ${myName}`,
+    body: `Dear Hiring Team,
 
-      subject.value = "Application for " + myRole + " - " + myName;
-      message.value =
-`Dear Hiring Team,
+I am writing to apply for the IT Executive position at your company. I have hands-on experience in IT infrastructure management, desktop and laptop troubleshooting, network support and maintaining IT equipment.
 
-I am writing to apply for a ${myRole} position at your company. My skills include ${mySkills}.
+My technical skills include ${mySkills}. I also have experience supporting multiple users, resolving hardware and software issues, maintaining network devices and ensuring smooth day-to-day IT operations.
 
-I have attached my CV. I would be glad to talk about how I can help your team.
-
-Thank you for your time.
+Please find my attached CV for your consideration. I would appreciate the opportunity to discuss my experience and suitability for this role.
 
 Regards,
 ${myName}
-${myPhone}`;
-    };
+${myPhone}`
+  },
+
+  followup: {
+    subject: `Following up on my application - ${myName}`,
+    body: `Dear Hiring Team,
+
+I wanted to follow up on my recent application. I am very interested in joining your team.
+
+Regards,
+${myName}
+${myPhone}`
+  }
+};
+
+document.getElementById("draftBtn").onclick = function () {
+  if (!email.value || !email.checkValidity()) {
+    alert("Please enter a valid email address");
+    return;
+  }
+
+  const chosen = templates[document.getElementById("template").value];
+  subject.value = chosen.subject;
+  message.value = chosen.body;
+};
 
     sendBtn.onclick = function () {
       if (!email.value || !email.checkValidity() || !subject.value || !message.value) {
