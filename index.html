@@ -125,9 +125,9 @@ document.getElementById("draftBtn").onclick = function () {
         })
       })
         
-        .then(data => {
-          statusText.textContent = data.message;
-          if (data.ok) email.value = subject.value = message.value = "";
+        .then(() => {
+          statusText.textContent = "Sent to " + email.value;
+          email.value = subject.value = message.value = "";
           sendBtn.disabled = false;
         })
         .catch(err => {
