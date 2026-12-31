@@ -124,7 +124,7 @@ document.getElementById("draftBtn").onclick = function () {
           message: message.value
         })
       })
-        .then(res => res.json())
+        
         .then(data => {
           statusText.textContent = data.message;
           if (data.ok) email.value = subject.value = message.value = "";
