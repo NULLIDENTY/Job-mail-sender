@@ -50,7 +50,7 @@
     const message = document.getElementById("message");
     const sendBtn = document.getElementById("sendBtn");
     const statusText = document.getElementById("status");
-    //add templete option in script 
+    //add templete option in script, anytime we change the template, we can change it here
     const templates = {
   network: {
     subject: `Application for Network Engineer - ${myName}`,
@@ -111,8 +111,9 @@ document.getElementById("draftBtn").onclick = function () {
       statusText.textContent = "Sending...";
 
       //call the code.gs web app url and secret key
+      // google script web app url and secret key
       const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzAF1qz7ZFHk5PI9xw_gW6FOLsS0PQDGF9Sk0I_hKxXPeWVaDPz5BdcHK63eYL0PFsatQ/exec";
-      const SECRET_KEY = "subhayan2004"; // must match Code.gs
+      const SECRET_KEY = "subhayan2004"; // must match Code.gs secret key
 
       fetch(WEB_APP_URL, {
         method: "POST",
